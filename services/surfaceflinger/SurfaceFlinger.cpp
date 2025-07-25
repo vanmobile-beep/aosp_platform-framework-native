@@ -2918,7 +2918,6 @@ CompositeResultsPerDisplay SurfaceFlinger::composite(
         }
     }
 
-    SFTRACE_NAME("postComposition");
     mTimeStats->recordFrameDuration(pacesetterTarget.frameBeginTime().ns(), systemTime());
 
     // Send a power hint after presentation is finished.
