@@ -67,6 +67,24 @@
       "message": "i think we still find this trace point useful",
       "revId": "a143a12c1721966d407278529cdd1fc881dad30f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a846878c_8468a411",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2010302
+      },
+      "writtenOn": "2025-07-31T03:24:31Z",
+      "side": 1,
+      "message": "Hi, @alecmouri@google.com\n  The same trace information is already inside CompositionEngine::postComposition. If the trace information here is to be retained, should SFTRACE_NAME(\"postComposition\") be changed to SFTRACE_NAME(\"xxx\"); to distinguish it from the trace information of the postComposition function?\n\n//CompositionEngine/src/CompositionEngine.cpp\nvoid CompositionEngine::postComposition(CompositionRefreshArgs\u0026 args) {\n    SFTRACE_CALL();   -----\u003eThe same trace information is already here.\n    ALOGV(__FUNCTION__);\n\n    for (auto\u0026 layerFE : args.layers) {\n        if (layerFE-\u003egetReleaseFencePromiseStatus() \u003d\u003d\n            LayerFE::ReleaseFencePromiseStatus::INITIALIZED) {\n            layerFE-\u003esetReleaseFence(Fence::NO_FENCE);\n        }\n    }\n\n    ...\n}",
+      "parentUuid": "41c9b0ab_6b12238b",
+      "revId": "a143a12c1721966d407278529cdd1fc881dad30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
