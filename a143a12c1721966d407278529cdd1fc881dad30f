@@ -85,6 +85,23 @@
       "parentUuid": "41c9b0ab_6b12238b",
       "revId": "a143a12c1721966d407278529cdd1fc881dad30f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08148496_fe3583cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2010302
+      },
+      "writtenOn": "2025-08-03T06:17:49Z",
+      "side": 1,
+      "message": "Hello, @alecmouri@google.com\nRegarding the trace information:\n1. Avoiding Redundancy: CompositionEngine::postComposition() already records this phase via SFTRACE_CALL() , eliminating the need for upper layers to repeat this.\n2. Decoupled Design: SurfaceFlinger should not be aware of CompositionEngine\u0027s internal phase names (such as \"postComposition\"). If the CompositionEngine is refactored in the future, SurfaceFlinger\u0027s traces may become invalid or misleading.\n3. Performance Optimization: Reducing unnecessary trace calls can reduce system overhead (especially in frequent composition scenarios).\n4. Alternative Solution: If you need to retain traces in composite() , we recommend renaming them to avoid conflicts.",
+      "revId": "a143a12c1721966d407278529cdd1fc881dad30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
